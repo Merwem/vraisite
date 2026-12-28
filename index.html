@@ -18,7 +18,8 @@
 html{scroll-behavior:smooth}
 body{background:var(--v);color:var(--fg);font:500 18px/1.55 'Schibsted Grotesk',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 #fond{position:fixed;inset:0;z-index:-2;background:var(--bg);transition:background .7s}
-#dot{position:fixed;inset:0;background:var(--o);clip-path:circle(0 at 0 0);z-index:-1;pointer-events:none}
+#dot i{position:fixed;left:0;top:0;border-radius:50%;background:var(--o);z-index:-1;pointer-events:none;visibility:hidden;will-change:transform}
+#dot i:nth-child(1){width:60px;height:60px;margin:-30px 0 0 -30px}#dot i:nth-child(2){width:360px;height:360px;margin:-180px 0 0 -180px}#dot i:nth-child(3){width:1200px;height:1200px;margin:-600px 0 0 -600px}
 body,header a{transition:color .5s}
 h1,h2,h3,.big{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
 a{color:inherit;text-underline-offset:.2em}
@@ -31,7 +32,7 @@ a{color:inherit;text-underline-offset:.2em}
 </style>
 </head>
 <body>
-<div id="fond"></div><div id="dot"></div>
+<div id="fond"></div><div id="dot"><i></i><i></i><i></i></div>
 <style>
 header{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(24px,4vw,56px);font-weight:700}
 header .logo{height:24px;width:auto;display:block;opacity:0;transition:opacity .4s}
@@ -65,27 +66,28 @@ nav a:hover::after{transform:scaleX(1)}
 </style>
 <section id="dire" data-bg="#F4EDF2" data-fg="#4E1545"><div class="w"><p class="big" id="phrase">Un vrai site, c’est votre nom en grand, votre travail bien montré et votre numéro juste sous le pouce</p></div></section>
 <style>
-#voir{height:420vh}
+#voir{height:360vh;--R:min(37svh,22.5vw)}
 .colle{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:clip}
-.lune{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(74svh,45vw);aspect-ratio:1;border-radius:50%;overflow:hidden;color:var(--ink);opacity:0;clip-path:circle(0 at 50% 50%)}
-.lune .film{position:absolute;inset:0;will-change:transform}
-.ex{height:100%;position:relative;overflow:hidden}
-.lune{container-type:inline-size}.ex .nm{font-family:"Young Serif",serif;line-height:1.04;letter-spacing:-.015em;position:absolute;font-size:12cqw}
-.ex b{position:absolute;font-size:max(13px,2.9cqw);font-weight:700}
+.lune{position:absolute;left:50%;top:50%;width:calc(2*var(--R));aspect-ratio:1;translate:-50% -50%;scale:.001;visibility:hidden;border-radius:50%;overflow:hidden;container-type:inline-size;transition:scale .55s cubic-bezier(.5,0,.15,1)}.lune.ouvre{scale:1.006}
+.film{position:absolute;inset:0;transition:transform .8s cubic-bezier(.6,0,.15,1);will-change:transform}
+.ex{height:100%;position:relative;text-align:center;overflow:hidden}
+.ex svg{position:absolute;inset:0;width:100%;height:100%}
+.ex .nm{position:absolute;inset:17cqw 0 auto;font:400 13.5cqw/1 'Young Serif',serif;letter-spacing:-.02em}
+.ex b{position:absolute;left:50%;top:36cqw;translate:-50% 0;padding:.62em 1.15em;border-radius:99px;font-size:max(14px,3.5cqw);line-height:1.2;white-space:nowrap}
 .cot{position:absolute;top:50%;width:min(21vw,290px);translate:0 -50%}
 .cot.g{left:clamp(24px,4vw,56px)}.cot.d{right:clamp(24px,4vw,56px)}
 .cot h2{font-size:clamp(30px,3.4vw,52px)}
-.cot ul{list-style:none;padding:0;position:relative;height:170px}
-.cot li{position:absolute;inset:0;opacity:0;translate:0 14px;transition:.45s}.cot li.on{opacity:1;translate:0}
+.cot ul{list-style:none;padding:0;display:grid}
+.cot li{grid-area:1/1;opacity:0;translate:0 14px;transition:opacity .25s,translate .5s cubic-bezier(.2,.8,.2,1)}.cot li.on{opacity:1;translate:0;transition-delay:.25s}
 .cot li strong{display:block;font:400 26px/1.15 'Young Serif',serif;margin-bottom:10px}
-.cot small{font-size:14px;opacity:.75}
-@media(max-width:900px){.cot{width:auto;left:24px!important;right:24px!important;translate:none;text-align:center}.cot.g{top:12svh}.cot.d{top:auto;bottom:3svh}.cot ul{height:132px}.lune{width:min(44svh,82vw)}.ex b{margin-top:14px}.cot li strong{font-size:22px;margin-bottom:4px}.cot li{font-size:16px;line-height:1.4}}
+.cot small{display:block;margin-top:22px;font-size:14px;opacity:.75}
+@media(max-width:900px){#voir{--R:min(21svh,41vw)}.cot{width:auto;left:24px!important;right:24px!important;translate:none;text-align:center}.cot.g{top:auto;bottom:calc(50% + var(--R) + 4svh)}.cot.d{top:calc(50% + var(--R) + 3.2svh)}.cot li strong{font-size:24px;margin-bottom:4px}.cot li{font-size:17px;line-height:1.4}.cot small{margin-top:12px}}
 </style>
 <section id="voir" data-bg="#F4EDF2" data-fg="#4E1545">
- <div class="colle"> <div class="lune" id="lune"><div class="film" id="film">
-  <div class="ex" style="background:#0F4C4A;color:#F7E9D0"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%"><circle cx="292" cy="150" r="62" fill="#F2B84B"/><path d="M0 268q50-34 100 0t100 0 100 0 100 0V400H0z" fill="#17706B"/><path d="M0 304q50-30 100 0t100 0 100 0 100 0V400H0z" fill="#2A9288"/><path d="M0 342q50-26 100 0t100 0 100 0 100 0V400H0z" fill="#F7E9D0"/></svg><p class="nm" style="left:16%;top:30%">Le Bief</p><b style="left:16%;top:49%">Ouvert ce soir dès 19 h</b></div>
-  <div class="ex" style="background:#F3D9CF;color:#6B1F2A"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%"><path d="M200 400V190a80 80 0 0 1 160 0v210z" fill="#C8553D"/><path d="M232 400V194a48 48 0 0 1 96 0v206z" fill="#6B1F2A"/><path d="M60 400V318a50 50 0 0 1 100 0v82z" fill="#E9A48E"/></svg><p class="nm" style="left:15%;top:26%;width:40%;font-size:10.4cqw">Maison Oriel</p><b style="left:15%;top:52%">Voir les réalisations</b></div>
-  <div class="ex" style="background:#1C2B4A;color:#fff"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%"><g fill="none" stroke="#7FA7F2" stroke-width="13"><path d="M-20 330C90 330 80 210 190 210S300 90 430 90"/><path d="M-20 366C110 366 100 246 210 246S320 126 430 126" stroke="#FF8A5B"/><path d="M-20 402C130 402 120 282 230 282S340 162 430 162" stroke="#F6D77A"/></g></svg><p class="nm" style="left:20%;top:16%">Tilt</p><b style="left:20%;top:32%">Appeler maintenant</b></div>
+ <div class="colle"><div class="lune" id="lune"><div class="film" id="film">
+  <div class="ex" style="background:#0F4C4A;color:#F7E9D0"><svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="262" r="58" fill="#F2B84B"/><path d="M0 268q50-30 100 0t100 0 100 0 100 0V400H0z" fill="#17706B"/><path d="M0 306q50-28 100 0t100 0 100 0 100 0V400H0z" fill="#2A9288"/><path d="M0 344q50-24 100 0t100 0 100 0 100 0V400H0z" fill="#F7E9D0"/></svg><p class="nm">Le Bief</p><b style="background:#F7E9D0;color:#0F4C4A">Ouvert jusqu’à 19 h</b></div>
+  <div class="ex" style="background:#F3D9CF;color:#6B1F2A"><svg viewBox="0 0 400 400" aria-hidden="true"><path d="M48 400V286a46 46 0 0 1 92 0v114z" fill="#E9A48E"/><path d="M260 400V286a46 46 0 0 1 92 0v114z" fill="#E9A48E"/><path d="M142 400V268a58 58 0 0 1 116 0v132z" fill="#C8553D"/><path d="M168 400V272a32 32 0 0 1 64 0v128z" fill="#6B1F2A"/><path d="M72 400V290a22 22 0 0 1 44 0v110zM284 400V290a22 22 0 0 1 44 0v110z" fill="#F3D9CF"/></svg><p class="nm" style="font-size:10.8cqw;top:18.5cqw">Maison Oriel</p><b style="background:#6B1F2A;color:#fff">Voir les réalisations</b></div>
+  <div class="ex" style="background:#1C2B4A;color:#fff"><svg viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke-width="15"><path d="M-10 262C90 262 110 330 200 330S310 240 410 240" stroke="#7FA7F2"/><path d="M-10 298C90 298 110 366 200 366S310 276 410 276" stroke="#FF8A5B"/><path d="M-10 334C90 334 110 402 200 402S310 312 410 312" stroke="#F6D77A"/></g></svg><p class="nm">Tilt</p><b style="background:#FF8A5B;color:#1C2B4A">Appeler maintenant</b></div>
  </div></div>
  <div class="cot g"><h2>Votre site, vu par vos clients.</h2></div>
  <div class="cot d"><ul id="mots"><li class="on"><strong>On sait où on est</strong>Votre nom, ce que vous faites et si c’est ouvert, en une seconde.</li><li><strong>On voit votre travail</strong>Vos photos en grand, tout de suite.</li><li><strong>On vous appelle</strong>Un bouton, toujours au même endroit.</li></ul><small>Exemples imaginaires</small></div>
@@ -148,7 +150,7 @@ footer{position:absolute;inset:auto 0 0;display:flex;flex-wrap:wrap;gap:8px 28px
 </main>
 <script>
 {
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],dot=$('#dot'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],pas=$$('#dot i'),colle=$('.colle'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=t=>t<.5?4*t**3:1-((-2*t+2)**3)/2,mix=(a,b,t)=>a+(b-a)*t;
 // logo : le point se pose exactement a la place du sien
 const mot=$('.mot'),svg=mot.querySelector('svg'),vb=svg.viewBox.baseVal;
@@ -158,10 +160,10 @@ svg.querySelectorAll('path').forEach((p,i)=>p.style.setProperty('--i',i));mot.cl
 const ph=$('#phrase');ph.innerHTML=ph.textContent.split(' ').map(m=>`<span>${m}</span>`).join(' ');
 ph.lastElementChild.insertAdjacentHTML('afterend','<i class="a fin" data-r=".09" id="a1"></i>');
 const sp=[...ph.querySelectorAll('span')];
-let W,H,K=[];
+let W,H,K=[],PH,ST,ZY;const secs=$$('section[data-bg]');
 const top_=e=>{const r=e.getBoundingClientRect();return{x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height}};
 function mesure(){
- W=innerWidth;H=innerHeight;K=[];
+ W=innerWidth;H=colle.offsetHeight;K=[];const pr_=top_(ph);PH=[pr_.y,pr_.h];ST=secs.map(z=>top_(z).y);ZY=top_($('#ecrire')).y;
  const m=top_(svg),k=m.w/vb.width;
  K.push({x:m.x+(CX-vb.x)*k,y:m.y+(CY-vb.y)*k,r:CR*k,i:-1,o:H*.12});
  const fin=e=>{const r=top_(e),f=parseFloat(getComputedStyle(e.parentElement).fontSize),q=f*e.dataset.r;return{x:r.x+q*1.7,y:r.y-q+1,r:q}};
@@ -173,36 +175,44 @@ function mesure(){
  f=fin($('#prix .fin'));K.push({...f,dip:1,i:f.y-H*.66,o:f.y-H*.5});
  const z=top_($('#ecrire')),pts=$$('.pt'),T=W<=900?[5,7,12,18,8]:[W*.008,W*.012,W*.026,W*.05,W*.012];
  pts.forEach((e,n)=>{const r=top_(e),fin4=n===4;K.push({x:r.x,y:r.y,r:T[n],i:r.y-H*.52,min:fin4,o:fin4?z.y-H*.42:n===3?top_(pts[4]).y-H*.74:r.y-H*.24})});
- K.push({fx:W/2,fy:H/2,r:Math.hypot(W,H)*.62,i:z.y-H*.02,o:1e9});
+ K.push({fx:W/2,fy:H/2,r:Math.hypot(W,H*1.2)*.62,i:z.y-H*.02,o:1e9});
 }
-const film=$('#film'),lune=$('#lune'),li=$$('#mots li'),cots=$$('.cot'),secs=$$('section[data-bg]'),hd=$('#h'),der=$('#der');
-let bg='',av0=0;
+const film=$('#film'),lune=$('#lune'),li=$$('#mots li'),cots=$$('.cot'),hd=$('#h'),der=$('#der');
+let bg='',av0=0,ouv0=null,la0=null,act0=-1,av1=-1,co0=-1;
+const BASE=[30,180,600];let pas0=-1,abs0=null;
+function bouge(x,y,r,abs){
+ const n=r<=30?0:r<=180?1:2;
+ if(abs!==abs0||n!==pas0){abs0=abs;pas.forEach((p,i)=>p.style.position=abs&&i===n?'absolute':'fixed')}
+ if(n!==pas0){pas0=n;pas.forEach((p,i)=>p.style.visibility=i===n?'visible':'hidden')}
+ pas[n].style.transform=`translate3d(${x}px,${y}px,0) scale(${r/BASE[n]})`;
+}
 function peint(){
  const s=scrollY;let a=K[0],b=null,t=0;
  for(let n=0;n<K.length;n++){if(s>=K[n].i){a=K[n];b=K[n+1]}}
  if(b&&s>a.o)t=ease(cl((s-a.o)/Math.max(1,b.i-a.o)));
  const P=q=>({x:q.fx??q.x,y:q.fy??(q.min?Math.max(q.y-s,110):q.y-s)});const p=P(a),q=b?P(b):p;
- let r=b?mix(a.r,b.r,t):a.r;const x=mix(p.x,q.x,t),y=mix(p.y,q.y,t)-(t&&!calm?Math.sin(t*Math.PI)*H*(a.dip?-.045:.06):0);
- dot.style.clipPath=`circle(${r.toFixed(2)}px at ${x.toFixed(2)}px ${y.toFixed(2)}px)`;
+ let r=b?mix(a.r,b.r,t):a.r;const x=mix(p.x,q.x,t)+(a.l&&t?Math.sin(t*Math.PI)*W*.12:0),y=mix(p.y,q.y,t)-(t&&!calm?Math.sin(t*Math.PI)*H*(a.dip?-.045:.06):0);
+ // ancre : le point defile avec le texte ; sinon il est fixe a l'ecran
+ const colle_=!t&&a.fx==null&&!(a.min&&a.y-s<110);bouge(x,colle_?a.y:y,r,colle_);
  // loupe
- const lk=K[2],dans=cl((s-lk.i)/(H*.35)),sort=cl((lk.o-s)/(H*.3)),ouv=Math.min(dans,sort);
- lune.style.opacity=ouv>0?1:0;lune.style.clipPath=`circle(${ease(ouv)*50.2}% at 50% 50%)`;
- cots.forEach(c=>c.style.opacity=cl((lk.o+H*.12-s)/(H*.2)));
- const pr=cl((s-lk.i-H*.45)/(lk.o-lk.i-H*.9)),e=pr*2,ent=Math.floor(e),fr=cl((e-ent-.35)/.3);
- film.style.transform=`translateY(${-(Math.min(2,ent+ease(fr)))*100}%)`;
- const act=Math.round(Math.min(2,ent+fr));li.forEach((l,i)=>l.classList.toggle('on',i===act));
+ const lk=K[2],la=s>lk.i&&s<lk.o,ou=s>lk.i+H*.08&&s<lk.o-H*.3;
+ if(la!==la0){la0=la;lune.style.visibility=la?'visible':'hidden'}
+ if(ou!==ouv0){ouv0=ou;lune.classList.toggle('ouvre',ou)}
+ const co=Math.min(cl((s-lk.i-H*.005)/(H*.1)),cl((lk.o+H*.12-s)/(H*.2)));if(co!==co0){co0=co;cots.forEach(c=>c.style.opacity=co)}
+ const act=Math.min(2,Math.floor(cl((s-lk.i-H*.08)/(lk.o-lk.i-H*.38))*3));
+ if(act!==act0){act0=act;film.style.transform=`translateY(${-act*100}%)`;li.forEach((l,i)=>l.classList.toggle('on',i===act))}
  // phrase
- const rp=ph.getBoundingClientRect(),av=cl((H*.86-rp.top)/(rp.height+H*.22));
- sp.forEach((w,i)=>w.style.opacity=calm?1:cl(av*sp.length*1.08-i,.13,1));
+ const av=cl((H*.86-PH[0]+s)/(PH[1]+H*.22));if(av!==av1){av1=av;
+ sp.forEach((w,i)=>w.style.opacity=calm?1:cl(av*sp.length*1.08-i,.13,1))}
  // fond
- let cur=secs[0];secs.forEach(z=>{if(z.getBoundingClientRect().top<H*.55)cur=z});
+ let cur=secs[0];secs.forEach((z,i)=>{if(ST[i]-s<H*.55)cur=z});
  if(cur.dataset.bg!==bg){bg=cur.dataset.bg;document.body.style.setProperty('--bg',bg);document.body.style.setProperty('--fg',cur.dataset.fg)}
  hd.classList.toggle('s',s>H*.6);hd.classList.toggle('nu',!b||(b===K[K.length-1]&&t>0));if(Math.abs(s-av0)>6){hd.classList.toggle('off',s>av0&&s>H*.5);av0=s}
- const zz=$('#ecrire').getBoundingClientRect().top;der.style.opacity=cl(1-(zz-0)/(H*.5));
+ const zz=ZY-s;der.style.opacity=cl(1-(zz-0)/(H*.5));
 }
 let tk=0;const demande=()=>{if(!tk)tk=requestAnimationFrame(()=>{tk=0;peint()})};
 const tout=()=>{mesure();peint()};
-addEventListener('scroll',demande,{passive:true});addEventListener('resize',tout);document.fonts.ready.then(tout);tout();
+addEventListener('scroll',demande,{passive:true});addEventListener('resize',()=>{if(innerWidth!==W||colle.offsetHeight!==H)tout()});document.fonts.ready.then(tout);tout();
 const ro=new ResizeObserver(tout);ro.observe(document.body);
 }
 </script>
