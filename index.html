@@ -30,6 +30,33 @@ a{color:inherit;text-underline-offset:.2em}
 .a{display:inline-block;width:0;height:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<style id="bureau">
+@media(max-width:900px){br.o{display:none}}
+/* ordinateur : une largeur de lecture commune, et ce qui va ensemble reste ensemble */
+@media(min-width:901px){
+:root{--mc:max(56px,calc((100vw - 1200px)/2));--ml:max(4vw,calc((100vw - 1560px)/2))}
+.w{padding-inline:var(--mc)}
+header{padding-inline:var(--ml)!important}
+.mot{width:calc(100vw - 2*var(--ml))!important}.pied{padding-inline:var(--ml)!important}
+#dire{padding:24vh 0 26vh!important}#dire p{font-size:clamp(48px,5.6vw,88px)!important}
+#voir .cot{width:min(300px,calc(50vw - var(--R) - 4.5vw - 24px))}
+#voir .cot.g{left:auto;right:calc(50% + var(--R) + 4.5vw)}#voir .cot.d{right:auto;left:calc(50% + var(--R) + 4.5vw)}
+#voir .cot h2{font-size:clamp(32px,3.1vw,54px)}#voir .cot li{font-size:clamp(17px,1.25vw,20px);line-height:1.45}#voir .cot li strong{font-size:clamp(26px,1.9vw,32px)}
+#faire{padding:22vh 0 18vh!important}
+#faire .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(48px,7vw,120px);align-items:start}
+#faire h2{grid-row:1/span 5;position:sticky;top:30vh;margin:0!important;font-size:clamp(46px,5.1vw,82px)!important}
+#faire.fixe h2{position:static}
+#faire .pas{grid-column:2;grid-template-columns:44px minmax(0,1fr);column-gap:22px;row-gap:0;padding:0 0 11vh}#faire .pas:last-child{padding-bottom:0}
+#faire .pas h3{font-size:clamp(32px,2.9vw,46px)!important}#faire .pas p{grid-column:2;padding-top:.6em;font-size:clamp(18px,1.35vw,21px)}#faire .pas>i{margin-top:clamp(18px,1.6vw,26px)}
+#prix h2{font-size:clamp(56px,7vw,112px)!important;margin-bottom:9vh!important}
+#prix .offre,#prix .bloc{grid-template-columns:clamp(112px,10vw,130px) minmax(0,1fr) min(430px,34vw);column-gap:clamp(22px,2.5vw,32px);padding-bottom:13vh}
+#prix .px{font-size:clamp(70px,7.6vw,122px)}#prix .offre h3{font-size:clamp(28px,2.1vw,34px)}#prix .pt{margin-top:clamp(70px,6.6vw,104px)}#prix .bloc .pt{margin-top:.8em}#prix .tous .pt{margin-top:clamp(16px,1.6vw,26px)}
+#prix .bloc h3{font-size:clamp(30px,2.9vw,46px)}#prix .rg{font-size:clamp(20px,1.5vw,24px)!important}
+#prix .dt>p{font-size:clamp(20px,1.45vw,23px);text-wrap:balance}#prix .rg{text-wrap:balance}
+#ecrire .der h2{font-size:clamp(64px,10.5vw,176px)}
+footer{padding-inline:var(--ml)!important}
+}
+</style>
 </head>
 <body>
 <div id="fond"></div><div id="dot"><i></i><i></i><i></i></div>
@@ -64,7 +91,7 @@ nav a:hover::after{transform:scaleX(1)}
 #dire p{font-size:clamp(36px,6.6vw,104px);line-height:1.08}
 #dire span{opacity:.13}@media(max-width:760px){#dire{padding:16vh 0 18vh}#faire{padding:18vh 0 12vh!important}}
 </style>
-<section id="dire" data-bg="#F4EDF2" data-fg="#4E1545"><div class="w"><p class="big" id="phrase">Un vrai site, c’est votre nom en grand, votre travail bien montré et votre numéro juste sous le pouce</p></div></section>
+<section id="dire" data-bg="#F4EDF2" data-fg="#4E1545"><div class="w"><p class="big" id="phrase">Un vrai site, c’est votre nom en grand, votre travail bien montré et votre numéro au bout des doigts</p></div></section>
 <style>
 #voir{height:380vh;scroll-margin-top:-14svh;--R:min(36svh,22.5vw)}
 .colle{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:clip}
@@ -94,7 +121,7 @@ nav a:hover::after{transform:scaleX(1)}
 <section id="voir" data-bg="#F4EDF2" data-fg="#4E1545">
  <div class="colle"><a class="lune" id="lune" href="https://merwem.github.io/apercu-site-thomas-v5/" target="_blank" rel="noopener" aria-label="Visiter le site de Thomas Charbonnel"><canvas id="goutte" aria-hidden="true"></canvas><span class="vis">Visiter son site</span></a>
  <div class="cot g"><h2>Le site de Thomas, vu par ses clients.</h2></div>
- <div class="cot d"><ul id="mots"><li class="on"><strong>On sait où on est</strong>Son nom, son métier, sa ville, en une seconde.</li><li><strong>On l’appelle</strong>Un bouton, toujours sous le pouce.</li><li><strong>On voit son travail</strong>L’avant et l’après, à comparer du doigt.</li></ul><small>Site Pro réalisé pour Thomas Charbonnel, plâtrier‑peintre</small></div>
+ <div class="cot d"><ul id="mots"><li class="on"><strong>On sait où on est</strong>Son nom, son métier, sa ville, en une seconde.</li><li><strong>On l’appelle</strong>Un bouton, toujours au même endroit.</li><li><strong>On voit son travail</strong>L’avant et l’après, à comparer du doigt.</li></ul><small>Site Pro réalisé pour Thomas Charbonnel, plâtrier‑peintre</small></div>
  </div>
 </section>
 <style>
@@ -106,7 +133,7 @@ nav a:hover::after{transform:scaleX(1)}
 .pas p{font-size:clamp(18px,1.6vw,22px);max-width:36ch;padding-top:.5em}
 @media(max-width:760px){.pas{grid-template-columns:34px 1fr}.pas p{grid-column:2;padding-top:0}}
 </style>
-<section id="faire" data-bg="#4E1545" data-fg="#fff"><div class="w"><h2>Du début à la fin, c’est moi<i class="a fin" data-r=".09"></i></h2>
+<section id="faire" data-bg="#4E1545" data-fg="#fff"><div class="w"><h2>Du début <br class="o">à la fin, <br class="o">c’est moi<i class="a fin" data-r=".09"></i></h2>
  <div class="pas"><i class="a st"></i><h3>On se parle</h3><p>Vingt minutes. Vous me racontez ce que vous faites, je pose les questions.</p></div>
  <div class="pas"><i class="a st"></i><h3>Je vous montre</h3><p>Vous recevez une maquette, à regarder sur votre téléphone.</p></div>
  <div class="pas"><i class="a st"></i><h3>On ajuste</h3><p>Vous me dites ce qui ne va pas, je corrige. Deux séries de retouches sont comprises.</p></div>
@@ -144,7 +171,7 @@ nav a:hover::after{transform:scaleX(1)}
 .mail{font:400 clamp(26px,4.6vw,68px)/1.1 'Young Serif',serif}
 footer{position:absolute;inset:auto 0 0;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;padding:26px clamp(24px,4vw,56px);color:var(--v);font-size:15px}
 </style>
-<section id="ecrire" data-bg="#F4EDF2" data-fg="#4E1545"><div class="colle"><div class="der" id="der"><h2>Un point, c’est tout.</h2><p>Écrivez-moi deux lignes sur ce que vous faites. Je vous réponds avec une idée.</p><a class="mail" href="mailto:contact@vraisite.fr">contact@vraisite.fr</a></div></div>
+<section id="ecrire" data-bg="#F4EDF2" data-fg="#4E1545"><div class="colle"><div class="der" id="der"><h2>Un point, <br class="o">c’est tout.</h2><p>Écrivez-moi deux lignes sur ce que vous faites. Je vous réponds avec une idée.</p><a class="mail" href="mailto:contact@vraisite.fr">contact@vraisite.fr</a></div></div>
 <footer><span>Vraisite, Thibault à Aveizieux (42)</span><a href="#top">Remonter</a></footer></section>
 </main>
 <div id="visite" role="dialog" aria-modal="true" aria-label="Le site de Thomas Charbonnel"><div><svg class="logo" role="img" aria-label="Vraisite" xmlns="http://www.w3.org/2000/svg" viewBox="5 -750 4173 764"><path transform="translate(0,0)" d="M764 -750Q779 -750 779 -735V-705Q779 -690 764 -690Q736 -690 719.5 -662.5Q703 -635 689 -597L474 -12Q470 0 457 0H336Q324 0 319 -12L94 -597Q79 -636 63.5 -663Q48 -690 20 -690Q5 -690 5 -705V-735Q5 -750 20 -750H327Q342 -750 342 -735V-705Q342 -690 327 -690Q296 -690 272.5 -670.5Q249 -651 249 -621Q249 -610 258 -587L428 -141L589 -597Q593 -609 593 -622Q593 -651 569.5 -670.5Q546 -690 515 -690Q500 -690 500 -705V-735Q500 -750 515 -750Z" fill="currentColor"/><path transform="translate(-34,0)" d="M1015 -395Q1042 -453 1090 -483Q1138 -513 1191 -513Q1238 -513 1271 -487Q1304 -461 1304 -410Q1304 -388 1300 -371Q1296 -354 1278 -346L1184 -308Q1178 -306 1175 -306Q1166 -306 1166 -315Q1166 -318 1168 -324Q1174 -338 1175.5 -351Q1177 -364 1177 -374Q1177 -401 1163.5 -413.5Q1150 -426 1130 -426Q1107 -426 1087 -412Q1067 -398 1052 -378Q1037 -358 1030 -339V-155Q1030 -115 1048 -87.5Q1066 -60 1103 -60H1105Q1120 -60 1120 -45V-15Q1120 0 1105 0H814Q799 0 799 -15V-45Q799 -60 814 -60H816Q853 -60 871 -87.5Q889 -115 889 -155V-281Q889 -308 885.5 -333Q882 -358 870 -375.5Q858 -393 830 -396Q818 -397 818 -409V-443Q818 -453 833 -456Q904 -467 957.5 -491Q1011 -515 1030 -529Q1033 -531 1035 -531H1037Q1039 -531 1039 -529Q1039 -528 1036.5 -514Q1034 -500 1030.5 -478.5Q1027 -457 1022.5 -434.5Q1018 -412 1015 -395Z" fill="currentColor"/><path transform="translate(-40,0)" d="M1847 -185Q1847 -149 1858 -120.5Q1869 -92 1906 -87Q1918 -86 1918 -74V-41Q1918 -27 1903 -27Q1854 -27 1821.5 -21.5Q1789 -16 1765.5 -7.5Q1742 1 1719 11Q1715 13 1712 13H1709Q1707 13 1707 9Q1707 5 1709 -10.5Q1711 -26 1713.5 -45.5Q1716 -65 1718 -79Q1713 -66 1696.5 -44Q1680 -22 1648.5 -4.5Q1617 13 1566 13Q1532 13 1493.5 -1Q1455 -15 1421 -46Q1387 -77 1365.5 -127.5Q1344 -178 1344 -251Q1344 -344 1377.5 -401.5Q1411 -459 1464.5 -486Q1518 -513 1578 -513Q1627 -513 1668 -498Q1709 -483 1740 -455Q1766 -466 1784.5 -475.5Q1803 -485 1816 -495Q1821 -499 1826.5 -503Q1832 -507 1839 -511Q1842 -513 1844 -513H1845Q1847 -513 1847 -511ZM1707 -342Q1704 -362 1692.5 -386.5Q1681 -411 1658 -428.5Q1635 -446 1596 -446Q1548 -446 1521 -422.5Q1494 -399 1483.5 -362Q1473 -325 1473 -283Q1473 -187 1511.5 -131Q1550 -75 1611 -75Q1647 -75 1667.5 -90.5Q1688 -106 1697 -122Q1706 -138 1707 -141Z" fill="currentColor"/><path transform="translate(-42,0)" d="M2250 -60Q2265 -60 2265 -45V-15Q2265 0 2248 0H1965Q1948 0 1948 -15V-45Q1948 -60 1963 -60H1965Q2002 -60 2019.5 -87.5Q2037 -115 2037 -155V-261Q2037 -284 2033.5 -307Q2030 -330 2018 -347Q2006 -364 1978 -367Q1966 -368 1966 -380V-414Q1966 -420 1970 -422.5Q1974 -425 1981 -427Q2060 -453 2102.5 -480.5Q2145 -508 2165 -529Q2167 -531 2169 -531H2172Q2174 -531 2174 -529V-156Q2174 -116 2192 -88Q2210 -60 2247 -60ZM2107 -740Q2133 -740 2158 -715Q2183 -690 2183 -665Q2183 -640 2158 -615Q2133 -590 2107 -590Q2083 -590 2057 -615Q2032 -639 2032 -665Q2032 -690 2057 -715Q2082 -740 2107 -740Z" fill="currentColor"/><path transform="translate(-46,0)" d="M2732 -345Q2726 -342 2722 -342Q2715 -342 2709 -349Q2664 -406 2615 -429Q2566 -452 2530 -452Q2504 -452 2482 -441Q2460 -430 2460 -401Q2460 -379 2476.5 -364.5Q2493 -350 2519 -341Q2545 -332 2572 -325Q2611 -316 2650.5 -304Q2690 -292 2723 -272.5Q2756 -253 2776.5 -224Q2797 -195 2797 -151Q2797 -104 2771.5 -67Q2746 -30 2699 -8.5Q2652 13 2587 13Q2556 13 2526.5 5.5Q2497 -2 2471 -14Q2465 -17 2462 -17Q2455 -17 2455 -10Q2455 -8 2457 -2Q2459 4 2459 6Q2459 14 2447 14H2411Q2400 14 2394 4L2308 -157Q2305 -163 2305 -166Q2305 -173 2313 -178L2344 -196Q2350 -199 2353 -199Q2359 -199 2364 -190Q2413 -117 2471.5 -86Q2530 -55 2591 -55Q2687 -55 2687 -112Q2687 -138 2663.5 -155Q2640 -172 2605.5 -183Q2571 -194 2536 -202Q2472 -218 2434 -238.5Q2396 -259 2377 -282.5Q2358 -306 2351.5 -329.5Q2345 -353 2345 -375Q2345 -435 2391 -474Q2437 -513 2516 -513Q2563 -513 2599 -500.5Q2635 -488 2649 -480Q2653 -478 2655 -478Q2658 -478 2658 -482Q2658 -485 2655 -494Q2654 -499 2653.5 -501.5Q2653 -504 2653 -506Q2653 -516 2666 -516H2692Q2705 -516 2709 -505L2759 -378Q2762 -372 2762 -368Q2762 -361 2754 -357Z" fill="currentColor"/><path transform="translate(-50,0)" d="M3139 -60Q3154 -60 3154 -45V-15Q3154 0 3137 0H2854Q2837 0 2837 -15V-45Q2837 -60 2852 -60H2854Q2891 -60 2908.5 -87.5Q2926 -115 2926 -155V-261Q2926 -284 2922.5 -307Q2919 -330 2907 -347Q2895 -364 2867 -367Q2855 -368 2855 -380V-414Q2855 -420 2859 -422.5Q2863 -425 2870 -427Q2949 -453 2991.5 -480.5Q3034 -508 3054 -529Q3056 -531 3058 -531H3061Q3063 -531 3063 -529V-156Q3063 -116 3081 -88Q3099 -60 3136 -60ZM2996 -740Q3022 -740 3047 -715Q3072 -690 3072 -665Q3072 -640 3047 -615Q3022 -590 2996 -590Q2972 -590 2946 -615Q2921 -639 2921 -665Q2921 -690 2946 -715Q2971 -740 2996 -740Z" fill="currentColor"/><path transform="translate(-54,0)" d="M3566 -72Q3569 -68 3569 -63Q3569 -57 3561 -52L3531 -33Q3504 -16 3466 -1.5Q3428 13 3390 13Q3360 13 3333.5 -1Q3307 -15 3291 -48.5Q3275 -82 3275 -141V-326Q3275 -353 3272 -379.5Q3269 -406 3253.5 -423Q3238 -440 3202 -440Q3187 -440 3187 -455V-485Q3187 -500 3202 -500H3275V-567Q3275 -580 3284 -585Q3306 -597 3342 -618.5Q3378 -640 3406 -668Q3408 -670 3411 -670H3413Q3415 -670 3415 -667V-500H3549Q3564 -500 3564 -485V-442Q3564 -427 3549 -427H3415V-141Q3415 -102 3427 -87.5Q3439 -73 3457 -73Q3474 -73 3493 -82.5Q3512 -92 3528 -102Q3535 -106 3539 -106Q3545 -106 3550 -98Z" fill="currentColor"/><path transform="translate(-60,0)" d="M3754 -179Q3771 -137 3808.5 -104Q3846 -71 3904 -71Q3936 -71 3971 -89Q4006 -107 4032 -145Q4035 -150 4040 -150Q4045 -150 4050.5 -147Q4056 -144 4080 -130Q4084 -127 4084 -122Q4084 -115 4078 -105Q4050 -53 4002 -20Q3954 13 3877 13Q3794 13 3734 -24Q3674 -61 3641.5 -122Q3609 -183 3609 -255Q3609 -324 3629.5 -373.5Q3650 -423 3684 -453.5Q3718 -484 3760.5 -498.5Q3803 -513 3847 -513Q3897 -513 3935 -493.5Q3973 -474 3999.5 -444Q4026 -414 4039.5 -380.5Q4053 -347 4053 -318Q4053 -310 4044 -306ZM3903 -322Q3903 -370 3880 -401Q3857 -432 3822 -432Q3781 -432 3757 -399.5Q3733 -367 3733 -318Q3733 -303 3734.5 -281Q3736 -259 3742 -241Z" fill="currentColor"/><circle cx="4114.0" cy="-58" r="64" fill="#E39A2D"/></svg><button type="button" id="retour">Revenir</button></div></div>
@@ -315,7 +342,7 @@ const sp=[...ph.querySelectorAll('span')];
 let W,H,K=[],PH,ST,ZY;const secs=$$('section[data-bg]');
 const top_=e=>{const r=e.getBoundingClientRect();return{x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height}};
 function mesure(){
- W=document.documentElement.clientWidth;H=colle.offsetHeight;K=[];const pr_=top_(ph);PH=[pr_.y,pr_.h];ST=secs.map(z=>top_(z).y);ZY=top_($('#ecrire')).y;
+ W=document.documentElement.clientWidth;H=colle.offsetHeight;K=[];$('#faire').classList.add('fixe');const pr_=top_(ph);PH=[pr_.y,pr_.h];ST=secs.map(z=>top_(z).y);ZY=top_($('#ecrire')).y;
  const m=top_(svg),k=m.w/vb.width;
  K.push({x:m.x+(CX-vb.x)*k,y:m.y+(CY-vb.y)*k,r:CR*k,i:-1,o:H*.12});
  const fin=e=>{const r=top_(e),f=parseFloat(getComputedStyle(e.parentElement).fontSize),q=f*e.dataset.r;return{x:r.x+q*1.7,y:r.y-q+1,r:q}};
@@ -325,9 +352,9 @@ function mesure(){
  f=fin($('#faire .fin'));K.push({...f,i:f.y-H*.72,o:f.y-H*.4});
  $$('.st').forEach(e=>{const r=top_(e);K.push({x:r.x,y:r.y,r:W<760?9:15,i:r.y-H*.56,o:r.y-H*.46})});
  f=fin($('#prix .fin'));K.push({...f,dip:1,i:f.y-H*.66,o:f.y-H*.5});
- const z=top_($('#ecrire')),pts=$$('.pt'),T=W<=900?[5,7,12,18,8]:[W*.008,W*.012,W*.026,W*.05,W*.012];
+ const z=top_($('#ecrire')),pts=$$('.pt'),T=W<=900?[5,7,12,18,8]:[10,16,31,56,14];
  pts.forEach((e,n)=>{const r=top_(e),fin4=n===4;K.push({x:r.x,y:r.y,r:T[n],i:r.y-H*.52,min:fin4,o:fin4?z.y-H*.42:n===3?top_(pts[4]).y-H*.74:r.y-H*.24})});
- K.push({fx:W/2,fy:H/2,r:Math.hypot(W,H*1.2)*.62,i:z.y-H*.02,o:1e9});
+ $('#faire').classList.remove('fixe');K.push({fx:W/2,fy:H/2,r:Math.hypot(W,H*1.2)*.62,i:z.y-H*.02,o:1e9});
 }
 const lune=$('#lune'),li=$$('#mots li'),cots=$$('.cot'),hd=$('#h'),der=$('#der');
 let bg='',av0=0,ouv0=null,la0=null,act0=-1,av1=-1,co0=-1;
@@ -343,7 +370,9 @@ function peint(){
  for(let n=0;n<K.length;n++){if(s>=K[n].i){a=K[n];b=K[n+1]}}
  if(b&&s>a.o)t=ease(cl((s-a.o)/Math.max(1,b.i-a.o)));
  const P=q=>({x:q.fx??q.x,y:q.fy??(q.min?Math.max(q.y-s,110):q.y-s)});const p=P(a),q=b?P(b):p;
- let r=b?mix(a.r,b.r,t):a.r;const x=mix(p.x,q.x,t)+(a.l&&t?Math.sin(t*Math.PI)*W*.12:0),y=mix(p.y,q.y,t)-(t&&!calm?Math.sin(t*Math.PI)*H*(a.dip?-.045:.06):0);
+ let r=b?mix(a.r,b.r,t):a.r;let x=mix(p.x,q.x,t)+(a.l&&t?Math.sin(t*Math.PI)*W*.12:0),y=mix(p.y,q.y,t)-(t&&!calm?Math.sin(t*Math.PI)*H*(a.dip?-.045:.06):0);
+ // des prix a la premiere ligne : le point passe entre les deux textes, jamais dessus
+ if(a.dip&&t&&W>900){const D=H*.06;x=mix(p.x,q.x,ease(cl((t-.15)/.6)));y=p.y+D*cl(t/.15)+(q.y-p.y-D)*cl((t-.75)/.25)}
  // ancre : le point defile avec le texte ; sinon il est fixe a l'ecran
  const colle_=!t&&a.fx==null&&!(a.min&&a.y-s<110);bouge(x,colle_?a.y:y,r,colle_);
  // loupe
