@@ -185,8 +185,8 @@ const full=$('header svg'),c=full.querySelector('circle'),CX=+c.getAttribute('cx
 svg.querySelectorAll('path').forEach((p,i)=>p.style.setProperty('--i',i));mot.classList.add('on');
 // ---- la goutte : une lentille de verre qui glisse sur le vrai site ----
 const Goutte=(()=>{
-const cv=$('#goutte'),M=64,PAD=12;let gl,U,tex=0,im=null,FW=0,FH=0,R=0,dpr=1,vivant=false,raf=0,cfg=null,prog=0,ouv=0,cible=0;
-const VUE={src:'goutte-m.webp',w:390,d:2.5,cols:3,t:2250,z:1.2,part:.75,arr:[232,872,2182]};
+const cv=$('#goutte'),M=64,PAD=12;let gl,U,tex=0,im=null,FW=0,FH=0,R=0,dpr=1,vivant=false,raf=0,cfg=null,ouv=0,cible=0,y0=0;
+const VUE={src:'goutte-m.webp',w:390,d:2.5,cols:3,t:2250,z:1.2,part:.75,de:232,a:2182,fin:2470};
 const S={x:0,y:0,vx:0,vy:0,sc:0,vs:0,e:0,ve:0,mx:0,my:0,m:0,tm:0};
 const VS='#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const FS=`#version 300 es
@@ -231,16 +231,16 @@ function init(){
 function image(){if(!gl||!im||!im.naturalWidth)return;tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);for(const k of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE)}
 function charge(){const c=VUE;if(cfg===c)return;cfg=c;tex=0;im=new Image();im.onload=()=>{image();if(!vivant)dessine(0)};im.src=c.src}
 function taille(){const L=$('#lune');FW=L.offsetWidth;FH=L.offsetHeight;const c=VUE;R=FW/2;dpr=Math.min(devicePixelRatio||1,2.5);cv.width=Math.round((FW+2*M)*dpr);cv.height=Math.round((FH+2*M)*dpr);if(cfg)charge()}
-const ez=t=>t<.5?4*t**3:1-((-2*t+2)**3)/2;
-function but(){const f=Math.min(1.999,prog*2),i=Math.floor(f),t=ez(cl((f-i-.2)/.6)),A=VUE.arr;return[0,0,mix(A[i],A[i+1],t)]}
 const ech=()=>FW*VUE.part/VUE.w;
+// 1 px de defilement = 1 px de page dans la goutte, lu a chaque image, sans ressort ni palier
+const lit=()=>Math.max(VUE.de,Math.min(VUE.fin,VUE.de+(scrollY-y0)/(ech()*VUE.z)));
 function pas(dt){
- const[bx,by,y]=but();ouv+=(cible-ouv)*(calm?1:1-Math.exp(-dt*7));if(Math.abs(cible-ouv)<.002)ouv=cible;
- S.m+=(S.tm-S.m)*(1-Math.exp(-dt*6));const cache_=ouv>.6;if(cache_!==S.c){S.c=cache_;$('#dot').style.opacity=cache_?0:1}const tx=mix(bx,S.mx,S.m)*ouv,ty=mix(by,S.my,S.m)*ouv;
- if(calm){S.x=tx;S.y=ty;S.sc=y;return}
- const n=Math.max(1,Math.ceil(dt/.008)),h=dt/n;let v=0;
- for(let i=0;i<n;i++){S.vx+=((tx-S.x)*95-S.vx*15)*h;S.vy+=((ty-S.y)*95-S.vy*15)*h;S.x+=S.vx*h;S.y+=S.vy*h;const a=(y-S.sc)*70-S.vs*16.5;S.vs+=a*h;S.sc+=S.vs*h;
-  v=(S.vs*ech())*.7+S.vy;const c=Math.max(-.12,Math.min(.12,v/3600));S.ve+=((c-S.e)*210-S.ve*9)*h;S.e+=S.ve*h}
+ const y=lit(),vs=(y-S.sc)/dt;S.sc=y;ouv+=(cible-ouv)*(calm?1:1-Math.exp(-dt*7));if(Math.abs(cible-ouv)<.002)ouv=cible;
+ S.m+=(S.tm-S.m)*(1-Math.exp(-dt*6));const cache_=ouv>.6;if(cache_!==S.c){S.c=cache_;$('#dot').style.opacity=cache_?0:1}const tx=S.mx*S.m*ouv,ty=S.my*S.m*ouv;
+ if(calm){S.x=tx;S.y=ty;return}
+ S.vs+=(Math.max(-4000,Math.min(4000,vs))-S.vs)*(1-Math.exp(-dt*9));const n=Math.max(1,Math.ceil(dt/.008)),h=dt/n;let v=0;
+ for(let i=0;i<n;i++){S.vx+=((tx-S.x)*95-S.vx*15)*h;S.vy+=((ty-S.y)*95-S.vy*15)*h;S.x+=S.vx*h;S.y+=S.vy*h;
+  v=(S.vs*ech())*.7+S.vy;const c=Math.max(-.07,Math.min(.07,v/5200));S.ve+=((c-S.e)*210-S.ve*9)*h;S.e+=S.ve*h}
 }
 function dessine(t){
  if(!FW||!cfg)return;const s=ech();
@@ -255,7 +255,8 @@ function dessine(t){
 let pause=false,der=0,len=0,nb=0;function boucle(t){raf=0;if(der){len+=t-der;if(++nb===45){if(len/45>24&&dpr>1&&!document.hidden){dpr=Math.max(1,dpr*.72);cv.width=Math.round((FW+2*M)*dpr);cv.height=Math.round((FH+2*M)*dpr)}len=nb=0}}const dt=Math.min(.05,(t-(der||t))/1000);der=t;pas(dt||.001);dessine(t/1000);if(vivant&&!pause)raf=requestAnimationFrame(boucle)}
 init();cv.addEventListener('webglcontextlost',e=>e.preventDefault());cv.addEventListener('webglcontextrestored',()=>{if(init())image()});
 return{taille,charge,pause(b){if(b){pause=true;return}pause=false;der=0;if(vivant&&!raf)raf=requestAnimationFrame(boucle)},R:()=>R,vue:()=>{const b=$('#lune').getBoundingClientRect();return{x:b.left+b.width/2+S.x,y:b.top+b.height/2+S.y,r:R,foc:S.sc,s:ech(),z:VUE.z}},centre:()=>{const b=$('#lune').getBoundingClientRect();return{x:b.left+b.width/2+S.x,y:b.top+b.height/2+S.y,r:R}},
- etat(v,o,p){prog=p;if(v&&!cfg)charge();const c=o?1:0;if(c!==cible)cible=c;if(v&&!vivant){vivant=true;der=0;if(!raf&&!pause)raf=requestAnimationFrame(boucle)}else if(!v&&vivant){vivant=false;ouv=0;S.c=false;$('#dot').style.opacity=1;S.x=S.y=S.vx=S.vy=0}},
+ rail(y){y0=y},course:()=>(VUE.a-VUE.de)*ech()*VUE.z,lit,
+ etat(v,o){if(v&&!cfg)charge();const c=o?1:0;if(c!==cible)cible=c;if(v&&!vivant){vivant=true;der=0;if(!raf&&!pause)raf=requestAnimationFrame(boucle)}else if(!v&&vivant){vivant=false;ouv=0;S.c=false;$('#dot').style.opacity=1;S.x=S.y=S.vx=S.vy=0}},
  souris(e){if(!e){S.tm=0;return}const b=$('#lune').getBoundingClientRect();S.tm=1;S.mx=cl(e.clientX-b.left-b.width/2,-R,R)*.09;S.my=cl(e.clientY-b.top-b.height/2,-R,R)*.09}}
 })();
 
@@ -342,12 +343,12 @@ const sp=[...ph.querySelectorAll('span')];
 let W,H,K=[],PH,ST,ZY;const secs=$$('section[data-bg]');
 const top_=e=>{const r=e.getBoundingClientRect();return{x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height}};
 function mesure(){
- W=document.documentElement.clientWidth;H=colle.offsetHeight;K=[];$('#faire').classList.add('fixe');const pr_=top_(ph);PH=[pr_.y,pr_.h];ST=secs.map(z=>top_(z).y);ZY=top_($('#ecrire')).y;
+ W=document.documentElement.clientWidth;H=colle.offsetHeight;K=[];$('#faire').classList.add('fixe');Goutte.taille();$('#voir').style.height=Math.round(H*1.56+Goutte.course())+'px';const pr_=top_(ph);PH=[pr_.y,pr_.h];ST=secs.map(z=>top_(z).y);ZY=top_($('#ecrire')).y;
  const m=top_(svg),k=m.w/vb.width;
  K.push({x:m.x+(CX-vb.x)*k,y:m.y+(CY-vb.y)*k,r:CR*k,i:-1,o:H*.12});
  const fin=e=>{const r=top_(e),f=parseFloat(getComputedStyle(e.parentElement).fontSize),q=f*e.dataset.r;return{x:r.x+q*1.7,y:r.y-q+1,r:q}};
  let f=fin($('#a1'));K.push({...f,i:f.y-H*.72,o:f.y-H*.38});
- const v=top_($('#voir')),L=(Goutte.taille(),Goutte.R());
+ const v=top_($('#voir')),L=Goutte.R();Goutte.rail(v.y+H*.06);
  K.push({fx:W/2,fy:H/2,r:L,i:v.y-H*.02,o:v.y+v.h-H*1.2,l:1});
  f=fin($('#faire .fin'));K.push({...f,i:f.y-H*.72,o:f.y-H*.4});
  $$('.st').forEach(e=>{const r=top_(e);K.push({x:r.x,y:r.y,r:W<760?9:15,i:r.y-H*.56,o:r.y-H*.46})});
@@ -380,7 +381,7 @@ function peint(){
  if(la!==la0){la0=la;lune.style.visibility=la?'visible':'hidden'}
  if(ou!==ouv0){ouv0=ou;lune.classList.toggle('ouvre',ou)}
  const co=Math.min(cl((s-lk.i-H*.005)/(H*.1)),cl((lk.o+H*.12-s)/(H*.2)));if(co!==co0){co0=co;cots.forEach(c=>c.style.opacity=co)}
- const pg=cl((s-lk.i-H*.12)/(lk.o-lk.i-H*.46)),act=pg<.27?0:pg<.75?1:2;Goutte.etat(la,ou,pg);
+ const yg=Goutte.lit(),act=yg<600?0:yg<1250?1:2;Goutte.etat(la,ou);
  if(act!==act0){act0=act;li.forEach((l,i)=>l.classList.toggle('on',i===act))}
  // phrase
  const av=cl((H*.86-PH[0]+s)/(PH[1]+H*.22));if(av!==av1){av1=av;
