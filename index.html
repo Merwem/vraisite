@@ -66,9 +66,9 @@ nav a:hover::after{transform:scaleX(1)}
 </style>
 <section id="dire" data-bg="#F4EDF2" data-fg="#4E1545"><div class="w"><p class="big" id="phrase">Un vrai site, c’est votre nom en grand, votre travail bien montré et votre numéro juste sous le pouce</p></div></section>
 <style>
-#voir{height:400vh;scroll-margin-top:-14svh;--fw:min(44vw,780px);--fh:min(70svh,40vw)}
+#voir{height:380vh;scroll-margin-top:-14svh;--R:min(36svh,22.5vw)}
 .colle{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:clip}
-.lune{position:absolute;left:50%;top:50%;width:var(--fw);height:var(--fh);translate:-50% -50%;visibility:hidden;border-radius:18px;-webkit-tap-highlight-color:transparent}
+.lune{position:absolute;left:50%;top:50%;width:calc(2*var(--R));aspect-ratio:1;translate:-50% -50%;visibility:hidden;border-radius:50%;-webkit-tap-highlight-color:transparent}
 .lune canvas{position:absolute;left:-64px;top:-64px;width:calc(100% + 128px);height:calc(100% + 128px);pointer-events:none}
 .lune:focus-visible{outline-offset:8px}
 .vis{position:absolute;left:50%;bottom:0;translate:-50% 50%;display:flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;background:#4E1545;color:#fff;font-weight:700;font-size:17px;white-space:nowrap;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1),background .2s}
@@ -87,7 +87,7 @@ nav a:hover::after{transform:scaleX(1)}
 .cot li{grid-area:1/1;opacity:0;translate:0 14px;transition:opacity .25s,translate .5s cubic-bezier(.2,.8,.2,1)}.cot li.on{opacity:1;translate:0;transition-delay:.25s}
 .cot li strong{display:block;font:400 26px/1.15 'Young Serif',serif;margin-bottom:10px}
 .cot small{display:block;text-wrap:balance;margin-top:22px;font-size:14px;opacity:.75}
-@media(max-width:900px){#voir{--fw:min(84vw,520px);--fh:46svh}.cot{width:auto;left:24px!important;right:24px!important;translate:none;text-align:center}.cot.g{top:auto;bottom:calc(50% + var(--fh)/2 + 3.4svh)}.cot.d{top:calc(50% + var(--fh)/2 + 44px)}.cot li strong{font-size:24px;margin-bottom:4px}.cot li{font-size:17px;line-height:1.4}.cot small{margin-top:12px}}
+@media(max-width:900px){#voir{--R:min(22svh,41vw)}.cot{width:auto;left:24px!important;right:24px!important;translate:none;text-align:center}.cot.g{top:auto;bottom:calc(50% + var(--R) + 3.4svh)}.cot.d{top:calc(50% + var(--R) + 46px)}.cot li strong{font-size:24px;margin-bottom:4px}.cot li{font-size:17px;line-height:1.4}.cot small{margin-top:12px}}
 </style>
 <section id="voir" data-bg="#F4EDF2" data-fg="#4E1545">
  <div class="colle"><a class="lune" id="lune" href="https://merwem.github.io/apercu-site-thomas-v5/" target="_blank" rel="noopener" aria-label="Visiter le site de Thomas Charbonnel"><canvas id="goutte" aria-hidden="true"></canvas><span class="vis">Visiter son site</span></a>
@@ -157,43 +157,38 @@ svg.querySelectorAll('path').forEach((p,i)=>p.style.setProperty('--i',i));mot.cl
 // ---- la goutte : une lentille de verre qui glisse sur le vrai site ----
 const Goutte=(()=>{
 const cv=$('#goutte'),M=64,PAD=12;let gl,U,tex=0,im=null,FW=0,FH=0,R=0,dpr=1,vivant=false,raf=0,cfg=null,prog=0,ouv=0,cible=0;
-const VUES={m:{src:'goutte-m.webp',w:390,d:2.5,cols:3,t:2250,z:1.62,k:.4,arr:[[0,186,150],[672,168,858],[1965,196,2178]]},
- d:{src:'goutte-d.webp',w:1280,d:1.4,cols:2,t:2100,z:2.05,k:.29,arr:[[0,335,225],[0,1010,735],[1760,410,2530]]}};
+const VUE={src:'goutte-m.webp',w:390,d:2.5,cols:3,t:2250,z:1.2,part:.75,arr:[232,872,2182]};
 const S={x:0,y:0,vx:0,vy:0,sc:0,vs:0,e:0,ve:0,mx:0,my:0,m:0,tm:0};
 const VS='#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const FS=`#version 300 es
 precision highp float;uniform sampler2D T;uniform vec2 uC,uF,uD,uA;uniform float uP,uR,uS,uY,uZ,uO,uE,uT,uV,uW,uH,uN;out vec4 o;
 // point de la page -> couleur, avec le niveau de detail voulu
-vec3 page(vec2 q,float l){vec2 g=vec2(q.x/uS+uW*.5,(q.y+uF.y)/uS+uY);g.x=clamp(g.x,1.,uW-1.);g.y=clamp(g.y,0.,uH*uN-1.);float c=floor(g.y/uH);vec2 t=vec2(c*uW+g.x,g.y-c*uH)*uA.x;t.y+=${PAD}.;return textureLod(T,t/vec2(textureSize(T,0)),l).rgb;}
+vec3 page(vec2 q,float l){vec2 g=vec2(q.x/uS+uW*.5,q.y/uS+uY);g.x=clamp(g.x,7.,uW-7.);g.y=clamp(g.y,0.,uH*uN-1.);float c=floor(g.y/uH);vec2 t=vec2(c*uW+g.x,g.y-c*uH)*uA.x;t.y+=${PAD}.;return textureLod(T,t/vec2(textureSize(T,0)),l).rgb;}
 float boite(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
 void main(){
  vec2 p=vec2(gl_FragCoord.x,uD.y*uP-gl_FragCoord.y)/uP-uD*.5;float px=1./uP;
  float base=log2(max(1.,uA.x/(uS*uP)));
- // la page, posee a plat, un peu en retrait
- float bo=boite(p,uF,18.);float a=smoothstep(px,-px,bo)*uO;
- vec3 col=page(p,base+.9);float g=dot(col,vec3(.3,.59,.11));col=mix(col,vec3(g),.12);col=mix(col,vec3(.957,.929,.949),.16);
- float omb=exp(-max(bo,0.)/15.)*.2*uO*smoothstep(0.,1.,bo);
  // la goutte : contour vivant, etire par la vitesse
  vec2 d=p-uC;vec2 e=vec2(d.x*(1.+uE*.5),d.y/(1.+uE));float an=atan(e.y,e.x);
  float r=uR*(1.+.010*sin(an*2.+uT*1.3)*uO+.007*sin(an*3.-uT*1.7)*uO+uV*.02*sin(an*4.+uT*6.));float q=length(e)/r;float bd=(q-1.)*r;
- // ombre portee et lumiere concentree sous la goutte
- vec2 dl=e-vec2(r*.05,r*.17);float so=exp(-pow(length(dl)/r,2.)*2.1)*.62*uO;float ca=exp(-pow(length(e-vec2(r*.3,r*1.02))/(r*.34),2.))*.30*uO;
- col=mix(col,vec3(.11,.02,.10),clamp(so,0.,1.)*.75);col+=vec3(1.,.74,.42)*ca*a;
- vec4 fond=vec4(col*a,a);float ao=(1.-a)*max(omb,0.);fond+=vec4(vec3(.17,.03,.15)*ao,ao);
+ // ombre douce posee dessous, avec un peu de lumiere ocre qui a traverse le verre
+ float so=exp(-pow(length((e-vec2(0.,r*.16))/vec2(.93,.95))/r,6.))*.30*uO;float ca=exp(-pow(length((e-vec2(r*.10,r*1.03))/vec2(1.5,.42))/(r*.36),2.))*.55*uO;
+ vec4 fond=vec4(vec3(.20,.04,.18)*so,so);fond=mix(fond,vec4(.93,.66,.28,1.),clamp(ca,0.,.6));
+ vec2 bb=uD*.5-abs(p);fond*=smoothstep(0.,34.,min(bb.x,bb.y));
  float da=smoothstep(px,-px,bd);
  if(da>0.){
-  float qq=min(q,1.),h=sqrt(max(0.,1.-qq*qq)),bz=pow(qq,5.);
-  float m=mix(1./uZ,1.18,bz)-.10*pow(qq,2.)*(1.-bz)/uZ;            // zoom au centre, image repliee au bord
-  float ab=.010+.045*pow(qq,4.);float l=max(0.,base+log2(max(m,.2)))+bz*1.6;
+  float qq=min(q,1.),h=sqrt(max(0.,1.-qq*qq)),bz=pow(qq,6.);
+  float m=mix(1./uZ,1.16,bz)-.03*pow(qq,2.)*(1.-bz);            // zoom au centre, image repliee au bord
+  float ab=.004+.030*pow(qq,5.);float l=max(0.,base+log2(max(m,.2)))+bz*1.2;
   vec3 v;v.r=page(uC+d*(m-ab*.5),l).r;v.g=page(uC+d*m,l).g;v.b=page(uC+d*(m+ab*.7),l).b;
   vec3 n=normalize(vec3(e/r,h+.0001));vec2 u=e/r;
   v=mix(v,v*1.06+.02,1.-bz);
-  v*=1.-.42*smoothstep(.72,1.,qq)*(.55+.45*dot(normalize(u+.0001),normalize(vec2(-.5,-.85))));       // epaisseur du verre
-  v+=vec3(1.,.80,.55)*pow(smoothstep(.55,.97,qq),2.)*max(0.,dot(normalize(u+.0001),normalize(vec2(.55,.83))))*.42; // lumiere qui traverse
+  v*=1.-.30*smoothstep(.78,1.,qq)*(.55+.45*dot(normalize(u+.0001),normalize(vec2(-.5,-.85))));       // epaisseur du verre
+  v+=vec3(1.,.80,.55)*pow(smoothstep(.55,.97,qq),2.)*max(0.,dot(normalize(u+.0001),normalize(vec2(.55,.83))))*.30; // lumiere qui traverse
   float f=pow(qq,14.);v=mix(v,vec3(1.,.97,.95),f*.5);
-  vec2 s1=u-vec2(-.42,-.56);float ca1=cos(.65),sa1=sin(.65);s1=vec2(ca1*s1.x-sa1*s1.y,sa1*s1.x+ca1*s1.y);
-  v+=smoothstep(1.,.35,length(s1/vec2(.27,.085)))*.6;                                                  // reflet principal
-  v+=smoothstep(1.,.2,length((u-vec2(-.66,-.20))/vec2(.045,.07)))*.5;
+  vec2 s1=u-vec2(-.50,-.62);float ca1=cos(.65),sa1=sin(.65);s1=vec2(ca1*s1.x-sa1*s1.y,sa1*s1.x+ca1*s1.y);
+  v+=smoothstep(1.,.35,length(s1/vec2(.24,.07)))*.5;                                                  // reflet principal
+  v+=smoothstep(1.,.2,length((u-vec2(-.76,-.22))/vec2(.032,.055)))*.4;
   v+=smoothstep(.965,.985,qq)*smoothstep(1.,.985,qq)*.5*(.4+.6*max(0.,dot(u,vec2(-.6,-.8))));
   vec3 oc=vec3(.890,.604,.176);v=mix(oc,v,smoothstep(.12,.85,uO));
   fond=fond*(1.-da)+vec4(clamp(v,0.,1.),1.)*da;
@@ -205,34 +200,34 @@ function init(){
  gl.linkProgram(pg);gl.useProgram(pg);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(pg,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
  U={};for(const n of['uC','uF','uD','uA','uP','uR','uS','uY','uZ','uO','uE','uT','uV','uW','uH','uN'])U[n]=gl.getUniformLocation(pg,n);return true}
 function image(){if(!gl||!im||!im.naturalWidth)return;tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);for(const k of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE)}
-function charge(){const c=VUES[innerWidth<=900?'m':'d'];if(cfg===c)return;cfg=c;tex=0;im=new Image();im.onload=()=>{image();if(!vivant)dessine(0)};im.src=c.src}
-function taille(){const L=$('#lune');FW=L.offsetWidth;FH=L.offsetHeight;const c=VUES[innerWidth<=900?'m':'d'];R=Math.min(FW,FH)*c.k;dpr=Math.min(devicePixelRatio||1,2.5);cv.width=Math.round((FW+2*M)*dpr);cv.height=Math.round((FH+2*M)*dpr);if(cfg)charge()}
+function charge(){const c=VUE;if(cfg===c)return;cfg=c;tex=0;im=new Image();im.onload=()=>{image();if(!vivant)dessine(0)};im.src=c.src}
+function taille(){const L=$('#lune');FW=L.offsetWidth;FH=L.offsetHeight;const c=VUE;R=FW/2;dpr=Math.min(devicePixelRatio||1,2.5);cv.width=Math.round((FW+2*M)*dpr);cv.height=Math.round((FH+2*M)*dpr);if(cfg)charge()}
 const ez=t=>t<.5?4*t**3:1-((-2*t+2)**3)/2;
-function but(){if(!cfg)return[0,0,0];const s=FW/cfg.w,f=Math.min(1.999,prog*2),i=Math.floor(f),t=ez(cl((f-i-.22)/.56)),A=cfg.arr[i],B=cfg.arr[i+1],y=mix(A[0],B[0],t);
- let x=(mix(A[1],B[1],t)-cfg.w/2)*s,yy=(mix(A[2],B[2],t)-y)*s-FH/2;const bx=FW/2-R*.94,by=FH/2-R*.86;return[cl(x,-bx,bx),cl(yy,-FH/2+R*.66,by-22),y]}
+function but(){const f=Math.min(1.999,prog*2),i=Math.floor(f),t=ez(cl((f-i-.2)/.6)),A=VUE.arr;return[0,0,mix(A[i],A[i+1],t)]}
+const ech=()=>FW*VUE.part/VUE.w;
 function pas(dt){
  const[bx,by,y]=but();ouv+=(cible-ouv)*(calm?1:1-Math.exp(-dt*7));if(Math.abs(cible-ouv)<.002)ouv=cible;
- S.m+=(S.tm-S.m)*(1-Math.exp(-dt*6));const tx=mix(bx,S.mx,S.m)*ouv,ty=mix(by,S.my,S.m)*ouv;
+ S.m+=(S.tm-S.m)*(1-Math.exp(-dt*6));const cache_=ouv>.6;if(cache_!==S.c){S.c=cache_;$('#dot').style.opacity=cache_?0:1}const tx=mix(bx,S.mx,S.m)*ouv,ty=mix(by,S.my,S.m)*ouv;
  if(calm){S.x=tx;S.y=ty;S.sc=y;return}
  const n=Math.max(1,Math.ceil(dt/.008)),h=dt/n;let v=0;
  for(let i=0;i<n;i++){S.vx+=((tx-S.x)*95-S.vx*15)*h;S.vy+=((ty-S.y)*95-S.vy*15)*h;S.x+=S.vx*h;S.y+=S.vy*h;const a=(y-S.sc)*70-S.vs*16.5;S.vs+=a*h;S.sc+=S.vs*h;
-  v=(S.vs*FW/cfg.w)*.7+S.vy;const c=Math.max(-.2,Math.min(.2,v/2600));S.ve+=((c-S.e)*210-S.ve*9)*h;S.e+=S.ve*h}
+  v=(S.vs*ech())*.7+S.vy;const c=Math.max(-.12,Math.min(.12,v/3600));S.ve+=((c-S.e)*210-S.ve*9)*h;S.e+=S.ve*h}
 }
 function dessine(t){
- if(!FW||!cfg)return;const s=FW/cfg.w;
+ if(!FW||!cfg)return;const s=ech();
  if(gl&&tex){const w=FW+2*M,h=FH+2*M;gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
   gl.uniform2f(U.uC,S.x,S.y);gl.uniform2f(U.uF,FW/2,FH/2);gl.uniform2f(U.uD,w,h);gl.uniform2f(U.uA,cfg.d,0);gl.uniform1f(U.uP,dpr);gl.uniform1f(U.uR,R);gl.uniform1f(U.uS,s);gl.uniform1f(U.uY,S.sc);gl.uniform1f(U.uZ,cfg.z);gl.uniform1f(U.uO,ouv);gl.uniform1f(U.uE,Math.abs(S.e));gl.uniform1f(U.uT,calm?0:t);gl.uniform1f(U.uV,Math.min(1,Math.abs(S.ve)*.5));gl.uniform1f(U.uW,cfg.w);gl.uniform1f(U.uH,cfg.t/cfg.d);gl.uniform1f(U.uN,cfg.cols);gl.drawArrays(gl.TRIANGLES,0,3)}
  else if(!gl&&im&&im.complete&&im.naturalWidth){ // sans carte graphique : une loupe simple
   const c=cv.getContext('2d');if(!c)return;c.setTransform(dpr,0,0,dpr,(FW/2+M)*dpr,(FH/2+M)*dpr);c.clearRect(-FW,-FH,2*FW,2*FH);
-  const pl=(z,cx,cy)=>{for(let i=0;i<cfg.cols;i++){const y0=(i*cfg.t/cfg.d-S.sc)*s-FH/2;c.drawImage(im,i*cfg.w*cfg.d,PAD,cfg.w*cfg.d,cfg.t,cx+(-FW/2-cx)*z,cy+(y0-cy)*z,FW*z,cfg.t/cfg.d*s*z)}};
-  c.globalAlpha=ouv;c.save();c.beginPath();c.roundRect(-FW/2,-FH/2,FW,FH,18);c.clip();pl(1,0,0);c.restore();
-  c.save();c.beginPath();c.arc(S.x,S.y,R,0,7);c.clip();pl(cfg.z,S.x,S.y);c.restore();c.lineWidth=3;c.strokeStyle='#fff';c.beginPath();c.arc(S.x,S.y,R,0,7);c.stroke()}
+  const e=s*cfg.z;c.save();c.beginPath();c.arc(S.x,S.y,R,0,7);c.fillStyle='#E39A2D';c.fill();c.clip();c.globalAlpha=ouv;
+  for(let i=0;i<cfg.cols;i++){const y=(i*cfg.t/cfg.d-S.sc)*e;for(const[sx,sw,x,w]of[[0,2,-R,R],[cfg.w*cfg.d-3,2,0,R],[0,cfg.w*cfg.d,-cfg.w/2*e,cfg.w*e]])c.drawImage(im,i*cfg.w*cfg.d+sx,PAD,sw,cfg.t,x,y,w,cfg.t/cfg.d*e+1)}
+  const g=c.createRadialGradient(-R*.2,-R*.25,R*.5,0,0,R);g.addColorStop(0,'#fff0');g.addColorStop(.86,'#3a0f3300');g.addColorStop(1,'#3a0f3366');c.fillStyle=g;c.fillRect(-R,-R,2*R,2*R);c.restore()}
 }
 let der=0,len=0,nb=0;function boucle(t){raf=0;if(der){len+=t-der;if(++nb===45){if(len/45>24&&dpr>1&&!document.hidden){dpr=Math.max(1,dpr*.72);cv.width=Math.round((FW+2*M)*dpr);cv.height=Math.round((FH+2*M)*dpr)}len=nb=0}}const dt=Math.min(.05,(t-(der||t))/1000);der=t;pas(dt||.001);dessine(t/1000);if(vivant)raf=requestAnimationFrame(boucle)}
 init();cv.addEventListener('webglcontextlost',e=>e.preventDefault());cv.addEventListener('webglcontextrestored',()=>{if(init())image()});
 return{taille,charge,R:()=>R,centre:()=>{const b=$('#lune').getBoundingClientRect();return{x:b.left+b.width/2+S.x,y:b.top+b.height/2+S.y,r:R}},
- etat(v,o,p){prog=p;if(v&&!cfg)charge();const c=o?1:0;if(c!==cible)cible=c;if(v&&!vivant){vivant=true;der=0;if(!raf)raf=requestAnimationFrame(boucle)}else if(!v&&vivant){vivant=false;ouv=0;S.x=S.y=S.vx=S.vy=0}},
- souris(e){if(!e){S.tm=0;return}const b=$('#lune').getBoundingClientRect();S.tm=1;S.mx=cl(e.clientX-b.left-b.width/2,-FW/2+R*.6,FW/2-R*.6);S.my=cl(e.clientY-b.top-b.height/2,-FH/2+R*.6,FH/2-R*.6)}}
+ etat(v,o,p){prog=p;if(v&&!cfg)charge();const c=o?1:0;if(c!==cible)cible=c;if(v&&!vivant){vivant=true;der=0;if(!raf)raf=requestAnimationFrame(boucle)}else if(!v&&vivant){vivant=false;ouv=0;S.c=false;$('#dot').style.opacity=1;S.x=S.y=S.vx=S.vy=0}},
+ souris(e){if(!e){S.tm=0;return}const b=$('#lune').getBoundingClientRect();S.tm=1;S.mx=cl(e.clientX-b.left-b.width/2,-R,R)*.09;S.my=cl(e.clientY-b.top-b.height/2,-R,R)*.09}}
 })();
 
 // phrase decoupee
