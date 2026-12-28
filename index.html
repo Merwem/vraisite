@@ -433,7 +433,7 @@ addEventListener('scroll',demande,{passive:true});addEventListener('resize',()=>
  const devoile=()=>{const v=voile;voile=null;if(v){v.style.opacity=0;setTimeout(()=>v.remove(),500)}};
  const maison=p=>{voile?.remove();if(!ici)return;const neuf=quel!==1;pose(1);let vise=false;const c=cadre,t0=performance.now();
   voile=new Image();voile.className='voile';voile.alt='';voile.src=photo(p);V.append(voile);
-  const guet=()=>{if(c!==cadre||!voile)return;let ok=false;try{const v=c.contentWindow.visite;if(v){if(!vise){vise=true;if(v.etat().pas!==p)v.viser(PI[p],true)}ok=v.etat().pret}else if(!neuf&&c.contentWindow.scrollY>2)ok=true}catch(e){}
+  const guet=()=>{if(c!==cadre||!voile)return;let ok=false;try{const v=c.contentWindow.visite;if(v){if(!vise){vise=true;if(v.etat().pas!==p)v.viser(PI[p],true)}ok=v.etat().pret}const D=c.contentDocument;if(D.URL!=='about:blank'&&D.readyState==='complete'&&!D.documentElement.classList.contains('visite-la'))ok=true;else if(!neuf&&c.contentWindow.scrollY>2)ok=true}catch(e){}
    if(ok||performance.now()-t0>7000)setTimeout(devoile,ok?250:0);else setTimeout(guet,80)};guet()};
  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();G1.charge();pose(0);if(ici)Eau.charge()}},{rootMargin:'60% 0px'}).observe($('#voir'));
  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();G2.charge();if(ici)Eau.charge()}},{rootMargin:'120% 0px'}).observe($('#voir2'));
